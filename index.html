@@ -14,20 +14,23 @@
     <script>
         var scrolling = false;
         window.onload = () => {
-            document.querySelector("#left").contentDocument.querySelector("#metadata").onscroll = (e) => {
-                if (!scrolling) {
-                    scrolling = true;
-                    document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#left").contentDocument.querySelector("#metadata").scrollX, document.querySelector("#left").contentDocument.querySelector("#metadata").scrollY)
-                    setTimeout(() => scrolling = false, 0);
-                }
-            }
-            document.querySelector("#right").contentDocument.querySelector("#metadata").onscroll = (e) => {
+            function scrollleft() {
                 if (!scrolling) {
                     scrolling = true;
                     document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#right").contentDocument.querySelector("#metadata").scrollX, document.querySelector("#right").contentDocument.querySelector("#metadata").scrollY)
                     setTimeout(() => scrolling = false, 0);
                 }
             }
+
+            function scrollright() {
+                if (!scrolling) {
+                    scrolling = true;
+                    document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#left").contentDocument.querySelector("#metadata").scrollX, document.querySelector("#left").contentDocument.querySelector("#metadata").scrollY)
+                    setTimeout(() => scrolling = false, 0);
+                }
+            }
+            document.querySelector("#left").contentDocument.querySelector("#metadata").addEventListener("scroll", scrollright)
+            document.querySelector("#right").contentDocument.querySelector("#metadata").addEventListener("scroll", scrollleft)
         }
     </script>
 </body>
