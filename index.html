@@ -18,14 +18,14 @@
                 if (!scrolling) {
                     scrolling = true;
                     document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#left").contentDocument.querySelector("#metadata").scrollX, document.querySelector("#left").contentDocument.querySelector("#metadata").scrollY)
-                    scrolling = false;
+                    setTimeout(() => scrolling = false, 0);
                 }
             }
             document.querySelector("#right").contentDocument.querySelector("#metadata").onscroll = (e) => {
                 if (!scrolling) {
                     scrolling = true;
                     document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#right").contentDocument.querySelector("#metadata").scrollX, document.querySelector("#right").contentDocument.querySelector("#metadata").scrollY)
-                    scrolling = false;
+                    setTimeout(() => scrolling = false, 0);
                 }
             }
         }
