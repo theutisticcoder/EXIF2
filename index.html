@@ -10,17 +10,17 @@
     <iframe id="right" src="page2.html"style="width:50vw; height: 100vh; position: absolute; translate: 50vw 0vh" frameborder="0"></iframe>
     <script>
         var scrolling = false;
-        document.querySelector("#left").contentWindow.document.querySelector("#metadata").onscroll = (e)=> {
+        document.querySelector("#left").contentDocument.querySelector("#metadata").onscroll = (e)=> {
             if(!scrolling){
                 scrolling=true;
-                document.querySelector("#left").contentWindow.document.querySelector("#metadata").scrollTo(document.querySelector("#right").contentWindow.document.querySelector("#metadata").scrollX, document.querySelector("#right").contentWindow.document.querySelector("#metadata").scrollY)
+                document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#right").contentDocument.querySelector("#metadata").scrollX, document.querySelector("#right").contentDocument.querySelector("#metadata").scrollY)
                 scrolling = false;
             }
         }
-         document.querySelector("#right").contentWindow.document.querySelector("#metadata").onscroll = (e)=> {
+         document.querySelector("#right").contentDocument.querySelector("#metadata").onscroll = (e)=> {
             if(!scrolling){
                 scrolling=true;
-                document.querySelector("#right").contentWindow.document.querySelector("#metadata").scrollTo(document.querySelector("#left").contentWindow.document.querySelector("#metadata").scrollX, document.querySelector("#left").contentWindow.document.querySelector("#metadata").scrollY)
+                document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#left").contentDocument.querySelector("#metadata").scrollX, document.querySelector("#left").contentDocument.querySelector("#metadata").scrollY)
                 scrolling = false;
             }
         }
