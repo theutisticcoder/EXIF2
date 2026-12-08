@@ -20,7 +20,7 @@
                     if (!scrolling) {
                         scrolling = true;
                         document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#right").contentDocument.querySelector("#metadata").scrollLeft, document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTop)
-                        setTimeout(() => scrolling = false, 0);
+                        setTimeout(() => scrolling = false,1);
                     }
                 }
 
@@ -29,7 +29,7 @@
                     if (!scrolling) {
                         scrolling = true;
                         document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#left").contentDocument.querySelector("#metadata").scrollLeft, document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTop)
-                        setTimeout(() => scrolling = false, 0);
+                        setTimeout(() => scrolling = false, 1);
                     }
                 }
                 document.querySelector("#left").contentDocument.querySelector("#metadata").addEventListener("scroll", scrollright)
