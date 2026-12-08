@@ -13,26 +13,28 @@
         frameborder="0"></iframe>
     <script>
         var scrolling = false;
-        window.onload = () => {
-            function scrollleft() {
-                e.preventDefault();
-                if (!scrolling) {
-                    scrolling = true;
-                    document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#right").contentDocument.querySelector("#metadata").scrollLeft, document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTop)
-                    setTimeout(() => scrolling = false, 0);
+        document.querySelector("#left").onload = () => {
+            document.querySelector("#right").onload = () => {
+                function scrollleft() {
+                    e.preventDefault();
+                    if (!scrolling) {
+                        scrolling = true;
+                        document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#right").contentDocument.querySelector("#metadata").scrollLeft, document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTop)
+                        setTimeout(() => scrolling = false, 0);
+                    }
                 }
-            }
 
-            function scrollright() {
-                e.preventDefault();
-                if (!scrolling) {
-                    scrolling = true;
-                    document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#left").contentDocument.querySelector("#metadata").scrollLeft, document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTop)
-                    setTimeout(() => scrolling = false, 0);
+                function scrollright() {
+                    e.preventDefault();
+                    if (!scrolling) {
+                        scrolling = true;
+                        document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#left").contentDocument.querySelector("#metadata").scrollLeft, document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTop)
+                        setTimeout(() => scrolling = false, 0);
+                    }
                 }
+                document.querySelector("#left").contentDocument.querySelector("#metadata").addEventListener("scroll", scrollright)
+                document.querySelector("#right").contentDocument.querySelector("#metadata").addEventListener("scroll", scrollleft)
             }
-            document.querySelector("#left").contentDocument.querySelector("#metadata").addEventListener("scroll", scrollright)
-            document.querySelector("#right").contentDocument.querySelector("#metadata").addEventListener("scroll", scrollleft)
         }
     </script>
 </body>
