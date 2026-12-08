@@ -15,6 +15,7 @@
         var scrolling = false;
         window.onload = () => {
             function scrollleft() {
+                e.preventDefault();
                 if (!scrolling) {
                     scrolling = true;
                     document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#right").contentDocument.querySelector("#metadata").scrollLeft, document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTop)
@@ -23,6 +24,7 @@
             }
 
             function scrollright() {
+                e.preventDefault();
                 if (!scrolling) {
                     scrolling = true;
                     document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#left").contentDocument.querySelector("#metadata").scrollLeft, document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTop)
