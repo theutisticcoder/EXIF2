@@ -17,7 +17,7 @@
             function scrollleft() {
                 if (!scrolling) {
                     scrolling = true;
-                    document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#right").contentDocument.querySelector("#metadata").scrollX, document.querySelector("#right").contentDocument.querySelector("#metadata").scrollY)
+                    document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#right").contentDocument.querySelector("#metadata").scrollLeft, document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTop)
                     setTimeout(() => scrolling = false, 0);
                 }
             }
@@ -25,7 +25,7 @@
             function scrollright() {
                 if (!scrolling) {
                     scrolling = true;
-                    document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#left").contentDocument.querySelector("#metadata").scrollX, document.querySelector("#left").contentDocument.querySelector("#metadata").scrollY)
+                    document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#left").contentDocument.querySelector("#metadata").scrollLeft, document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTop)
                     setTimeout(() => scrolling = false, 0);
                 }
             }
