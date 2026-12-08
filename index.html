@@ -15,20 +15,20 @@
         var scrolling = false;
         document.querySelector("#left").onload = () => {
             document.querySelector("#right").onload = () => {
-                function scrollleft() {
+                function scrollleft(e) {
                     e.preventDefault();
                     if (!scrolling) {
                         scrolling = true;
-                        document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#right").contentDocument.querySelector("#metadata").scrollLeft, document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTop)
+                        document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTo(e.scrollX, e.scrollY)
                         setTimeout(() => scrolling = false,1);
                     }
                 }
 
-                function scrollright() {
+                function scrollright(e) {
                     e.preventDefault();
                     if (!scrolling) {
                         scrolling = true;
-                        document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTo(document.querySelector("#left").contentDocument.querySelector("#metadata").scrollLeft, document.querySelector("#left").contentDocument.querySelector("#metadata").scrollTop)
+                        document.querySelector("#right").contentDocument.querySelector("#metadata").scrollTo(e.scrollX, e.scrollY)
                         setTimeout(() => scrolling = false, 1);
                     }
                 }
