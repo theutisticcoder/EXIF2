@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EXIF</title>
-    <script src="https://cdn.jsdelivr.net/npm/jquery/dist/jquery.min.js"></script>
 </head>
 
 <body>
@@ -14,13 +13,18 @@
         frameborder="0"></iframe>
     <script>
         var scrolling = false;
-        $($('#left').contents()).scroll(function () {
-            $($('#right').contents()).scrollTop($(this).scrollTop());
-        });right
-         $($('#right').contents()).scroll(function () {
-            $($('#left').contents()).scrollTop($(this).scrollTop());
-        });
-
+        window.onload = () => {
+            document.querySelector("#left").onscroll = function (e) {
+                e.preventDefault();
+                document.querySelector("#right").scrollTop = document.querySelector("#left").scrollTop;
+                document.querySelector("#right").scrollLeft = document.querySelector("#left").scrollLeft;
+            };
+            document.querySelector("#right").onscroll = function (e) {
+                e.preventDefault();
+                document.querySelector("#left").scrollTop = document.querySelector("#right").scrollTop;
+                document.querySelector("#left").scrollLeft = document.querySelector("#right").scrollLeft;
+            };
+        }
     </script>
 </body>
 
